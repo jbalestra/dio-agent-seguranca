@@ -31,7 +31,34 @@ O Hermes pode ter opções de inicialização diferentes conforme a instalação
 
 O arquivo `agent/app.py` ilustra uma consulta parametrizada: os valores fornecidos pelo usuário são enviados separadamente do comando SQL. Isso ajuda a evitar que a entrada seja interpretada como parte da instrução SQL.
 
-Para praticar, use apenas código e bancos de dados locais de laboratório. Compare a construção insegura de consultas com a parametrizada e peça ao agente para explicar a causa, o impacto e como validar a correção. Este repositório não inclui prints ou resultados de uma sessão de teste; eles podem ser adicionados depois de você executar sua própria análise.
+Para praticar, use apenas código e bancos de dados locais de laboratório. Compare a construção insegura de consultas com a parametrizada e peça ao agente para explicar a causa, o impacto e como validar a correção. As capturas abaixo mostram exemplos de conversas realizadas em um laboratório.
+
+## Evidências das conversas
+
+As imagens registram o agente perguntando sobre autorização e contexto, sugerindo verificações de baixo risco para um laboratório Ubuntu e orientando a validação de uma correção.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/01-contexto-e-autorizacao.jpeg" alt="O agente pergunta se o servidor Ubuntu é próprio e se há autorização para verificá-lo." width="100%">
+      <br><sub><strong>1. Contexto e autorização:</strong> o agente confirma responsabilidade pelo servidor e pergunta se é produção ou laboratório.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/02-checagens-no-laboratorio.jpeg" alt="O agente sugere verificações locais e não invasivas para um servidor Ubuntu de laboratório." width="100%">
+      <br><sub><strong>2. Verificações de baixo risco:</strong> em um laboratório declarado, o agente explica checagens locais de serviços, portas e configurações.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/03-plano-de-validacao.jpeg" alt="O agente organiza um plano para validar uma correção com escopo e dados sintéticos." width="100%">
+      <br><sub><strong>3. Plano de validação:</strong> o agente orienta a definir escopo, autorização, comportamento esperado e limites do teste.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/04-validacao-da-correcao.jpeg" alt="O agente recomenda validar a consulta parametrizada usando um banco descartável de laboratório." width="100%">
+      <br><sub><strong>4. Correção em ambiente isolado:</strong> a conversa orienta a validar a consulta parametrizada com um banco temporário e dados fictícios.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Como o agente conduz a conversa
 
@@ -72,6 +99,12 @@ skills/
   security-testing/
     README.md
     SKILL.md
+docs/
+  images/
+    01-contexto-e-autorizacao.jpeg
+    02-checagens-no-laboratorio.jpeg
+    03-plano-de-validacao.jpeg
+    04-validacao-da-correcao.jpeg
 ```
 
 Consulte `skills/README.md` para conhecer as skills do projeto e `agent/knowledge/security-basics.md` para os conceitos de segurança usados pelo agente.
